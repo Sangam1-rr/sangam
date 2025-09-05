@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Love Gallery 💖</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #ffe6f0, #ffc0cb);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene {
+      width: 350px;
+      height: 350px;
+      perspective: 1000px;
+      position: relative;
+    }
+
+    .carousel {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel img {
+      position: absolute;
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .carousel img:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Position images in circle */
+    .carousel img:nth-child(1) { transform: rotateY(0deg) translateZ(450px); }
+    .carousel img:nth-child(2) { transform: rotateY(45deg) translateZ(450px); }
+    .carousel img:nth-child(3) { transform: rotateY(90deg) translateZ(450px); }
+    .carousel img:nth-child(4) { transform: rotateY(135deg) translateZ(450px); }
+    .carousel img:nth-child(5) { transform: rotateY(180deg) translateZ(450px); }
+    .carousel img:nth-child(6) { transform: rotateY(225deg) translateZ(450px); }
+    .carousel img:nth-child(7) { transform: rotateY(270deg) translateZ(450px); }
+    .carousel img:nth-child(8) { transform: rotateY(315deg) translateZ(450px); }
+
+    /* Next Page Button */
+    .next-button {
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(to right, #ff66a3, #ff3385);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background 0.3s, transform 0.2s;
+      margin: 20px auto;
+    }
+
+    .next-button:hover {
+      background: linear-gradient(to right, #ff3385, #ff66a3);
+      transform: scale(1.05);
+    }
+
+    .next-button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="scene">
+      <div class="carousel" id="carousel">
+        <img src="2.jpg" alt="Love 1">
+        <img src="3.jpg" alt="Love 2">
+        <img src="4.jpg" alt="Love 3">
+        <img src="5.jpg" alt="Love 4">
+        <img src="6.jpg" alt="Love 5">
+        <img src="7.jpg" alt="Love 6">
+        <img src="8.jpg" alt="Love 7">
+        <img src="9.jpg" alt="Love 8">
+      </div>
+    </div>
+  </div>
+
+  <!-- Button aligned to bottom of page -->
+  <button class="next-button" onclick="goToNextPage()">Next Page →</button>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    let currentAngle = 0;
+
+    function autoRotate() {
+      currentAngle += 0.1; // Control speed (smaller = slower)
+      carousel.style.transform = `translate(-50%, -50%) rotateY(${currentAngle}deg)`;
+      requestAnimationFrame(autoRotate);
+    }
+
+    autoRotate();
+
+    function goToNextPage() {
+      window.location.href = "final.html"; // Change to your actual page
+    }
+  </script>
+
+</body>
+</html>

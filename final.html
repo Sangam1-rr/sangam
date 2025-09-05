@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be Mine?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffe6f0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 2.5em;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    #yesBtn, #noBtn {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+      left: 40%;
+      top: 60%;
+    }
+
+    #yesBtn:hover {
+      background-color: #218838;
+    }
+
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+      left: 55%;
+      top: 60%;
+    }
+
+    #noBtn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be mine forever? 💍</h1>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    yesBtn.addEventListener('click', () => {
+      alert("Thank you! ❤️ You made my day!");
+    });
+
+    function moveNoButton() {
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const newLeft = Math.random() * (windowWidth - btnWidth);
+      const newTop = Math.random() * (windowHeight - btnHeight);
+
+      noBtn.style.left = `${newLeft}px`;
+      noBtn.style.top = `${newTop}px`;
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+  </script>
+
+</body>
+</html>
